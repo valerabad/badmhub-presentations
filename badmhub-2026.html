@@ -67,6 +67,7 @@
       letter-spacing: -0.03em;
       font-size: clamp(1.35rem, 2.2vw, 1.75rem);
       flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .brand-mark {
@@ -1188,6 +1189,211 @@
         padding: 0.85rem;
       }
     }
+
+    /* —— phone: charts & histograms —— */
+    @media (max-width: 700px) {
+      .slide {
+        padding: 1rem 1rem 3.25rem;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      h1 {
+        font-size: clamp(1.55rem, 7.5vw, 2.2rem);
+        max-width: none;
+      }
+
+      .lead {
+        font-size: 0.95rem;
+        margin-top: 0.5rem;
+      }
+
+      .pill {
+        margin: 0.5rem 0 0.45rem;
+        font-size: 0.72rem;
+      }
+
+      .body {
+        margin-top: 0.4rem;
+        overflow: visible;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        flex: none !important;
+        gap: 0.55rem;
+      }
+
+      .stat {
+        padding: 0.85rem 0.9rem;
+        min-height: auto;
+      }
+
+      .stat .value {
+        font-size: clamp(1.7rem, 9vw, 2.4rem);
+      }
+
+      .stat .label {
+        margin-top: 0.45rem;
+        font-size: 0.78rem;
+      }
+
+      .split-chart {
+        grid-template-columns: 1fr;
+        flex: none !important;
+        gap: 0.65rem;
+        margin-top: 0.55rem !important;
+      }
+
+      .chart-panel {
+        padding: 0.75rem 0.8rem;
+        min-height: 0;
+        flex: none;
+      }
+
+      .chart-panel .chart-title {
+        font-size: 0.72rem;
+        margin-bottom: 0.45rem;
+      }
+
+      .histo {
+        min-height: 9.5rem;
+        height: auto;
+        max-height: none;
+        flex: none;
+        gap: 0.3rem;
+        padding: 0.25rem 0 0;
+        align-items: flex-end;
+      }
+
+      .histo-col {
+        max-width: none;
+        gap: 0.3rem;
+      }
+
+      .histo-col .col-val {
+        font-size: 0.78rem;
+      }
+
+      .histo-col .col-bar {
+        border-radius: 7px 7px 3px 3px;
+        min-height: 6px;
+      }
+
+      .histo-col .col-label {
+        font-size: 0.65rem;
+        line-height: 1.15;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+
+      .match-len-histo {
+        height: 9rem !important;
+        max-height: none !important;
+        flex: none !important;
+      }
+
+      .match-len-histo .histo-col {
+        max-width: none;
+      }
+
+      .match-len-histo .histo-col .col-label {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        max-width: 100%;
+      }
+
+      .level-slide .histo {
+        min-height: 9rem;
+      }
+
+      .level-slide .histo-col {
+        max-width: none;
+      }
+
+      .level-slide .histo-col .col-label {
+        font-size: 0.78rem;
+      }
+
+      .level-row {
+        grid-template-columns: 1.6rem minmax(2.8rem, 3.6rem) 1fr auto;
+        gap: 0.4rem 0.5rem;
+        padding: 0.4rem 0.15rem;
+      }
+
+      .level-badge {
+        min-width: 2.1rem;
+        padding: 0.2rem 0.3rem;
+        font-size: 0.7rem;
+      }
+
+      .level-apps {
+        font-size: 0.9rem;
+      }
+
+      .level-apps small {
+        font-size: 0.65rem;
+      }
+
+      .bars .bar-row,
+      .bars.dense .bar-row,
+      .bars.dense .bar-row.wide,
+      .cities-players-slide .bars .bar-row,
+      .list-grid .bar-row {
+        grid-template-columns: minmax(4.5rem, 38%) 1fr auto;
+        gap: 0.4rem 0.5rem;
+      }
+
+      .bar-row .name,
+      .bars.dense .name,
+      .cities-players-slide .bars .name {
+        font-size: 0.78rem;
+        white-space: normal;
+        line-height: 1.2;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+
+      .bar-row .num,
+      .bars.dense .num,
+      .cities-players-slide .bars .num {
+        font-size: 0.82rem;
+        min-width: 3.4rem;
+      }
+
+      .donut-wrap {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+
+      .donut {
+        width: min(100%, 180px);
+      }
+
+      .dual-tables .tour-row {
+        grid-template-columns: 1.1rem minmax(0, 1fr) auto;
+        gap: 0.3rem 0.4rem;
+      }
+
+      .dual-tables .tour-org {
+        display: none;
+      }
+
+      .dual-tables .tour-bar {
+        width: 2.4rem;
+      }
+
+      .tiny {
+        font-size: 0.7rem;
+        margin-top: 0.5rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1198,13 +1404,13 @@
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.2 5.4L20 10l-4.5 3.6L17 20l-5-3.2L7 20l1.5-6.4L4 10l5.8-1.6L12 3z" fill="white"/></svg>
         </span>
-        Badm<span class="hub">Hub</span>
+        BadmHub
       </div>
       <div class="fill-stack">
         <p class="pill">Офіційна платформа УБФА · 2026</p>
         <h1>2026 рік у цифрах платформи <span class="accent">BadmHub</span></h1>
         <p class="lead">
-          Гравці, клуби, турніри, категорії й матчі — зріз найбільшої платформи
+          Гравці, клуби, турніри, категорії й матчі — підсумки року найбільшої платформи
           аматорського бадмінтону в Україні.
         </p>
       </div>
