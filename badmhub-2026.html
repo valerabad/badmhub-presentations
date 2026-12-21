@@ -130,7 +130,7 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 0.02em;
+      bottom: -0.12em;
       height: 0.12em;
       background: var(--yellow);
       border-radius: 999px;
@@ -397,6 +397,54 @@
       min-height: 0;
     }
 
+    .hero-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(1.25rem, 4vw, 3.5rem);
+      align-items: center;
+      min-height: 0;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .hero-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      align-self: stretch;
+    }
+
+    .hero-visual img {
+      width: min(100%, 28rem);
+      height: auto;
+      max-height: min(58vh, 26rem);
+      object-fit: contain;
+      filter: drop-shadow(0 18px 40px hsl(217 90% 40% / 0.28));
+    }
+
+    @media (max-width: 820px) {
+      .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .hero-visual img {
+        max-height: 28vh;
+        width: min(55%, 14rem);
+      }
+    }
+
     /* —— charts —— */
     .chart-panel {
       flex: 1;
@@ -476,6 +524,17 @@
       max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .match-len-histo .histo-col {
+      max-width: 7.5rem;
+    }
+
+    .match-len-histo .histo-col .col-label {
+      white-space: nowrap;
+      overflow: visible;
+      text-overflow: clip;
+      max-width: none;
     }
 
     .donut-wrap {
@@ -616,6 +675,36 @@
     .bars.dense .num { font-size: clamp(0.8rem, 1.2vw, 1rem); min-width: 4.5rem; }
     .bars.dense .track { height: 8px; }
 
+    .cities-players-slide .bars {
+      flex: 1;
+      justify-content: flex-start;
+      gap: 0.35rem;
+    }
+
+    .cities-players-slide .bars .bar-row {
+      grid-template-columns: minmax(6.5rem, 11rem) 1fr auto;
+      gap: 0.55rem 0.85rem;
+    }
+
+    .cities-players-slide .bars .name {
+      font-size: clamp(0.9rem, 1.35vw, 1.1rem);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .cities-players-slide .bars .num {
+      font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+      min-width: 5.5rem;
+    }
+
+    .cities-players-slide .bars .pct {
+      font-size: 0.85em;
+    }
+
+    .cities-players-slide .bars .track {
+      height: 6px;
+    }
+
     .list-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -674,6 +763,47 @@
     }
 
     .tour-row:last-child { border-bottom: 0; }
+
+    .tour-list > .tour-row:first-child,
+    .level-table > .level-row:first-child,
+    .bars > .bar-row:first-child,
+    .list-grid > .bar-row:first-child {
+      background: linear-gradient(90deg, hsl(48 100% 55% / 0.14), hsl(48 80% 40% / 0.04) 70%, transparent);
+      border: 1px solid hsl(48 90% 50% / 0.35);
+      border-radius: 10px;
+      padding-left: 0.45rem;
+      padding-right: 0.45rem;
+      box-shadow: 0 0 0 1px hsl(48 100% 55% / 0.06);
+    }
+
+    .tour-list > .tour-row:first-child .tour-rank,
+    .level-table > .level-row:first-child .tour-rank {
+      font-size: clamp(1rem, 1.5vw, 1.25rem);
+      color: var(--yellow);
+      text-shadow: 0 0 18px hsl(48 100% 55% / 0.35);
+    }
+
+    .tour-list > .tour-row:first-child .tour-name,
+    .tour-list > .tour-row:first-child .tour-count,
+    .level-table > .level-row:first-child .level-apps {
+      color: var(--yellow);
+    }
+
+    .tour-list > .tour-row:first-child .tour-rank::after,
+    .level-table > .level-row:first-child .tour-rank::after {
+      content: "★";
+      margin-left: 0.15rem;
+      font-size: 0.75em;
+      opacity: 0.95;
+    }
+
+    .bars > .bar-row:first-child .name,
+    .list-grid > .bar-row:first-child .name,
+    .bars > .bar-row:first-child .num,
+    .list-grid > .bar-row:first-child .num {
+      color: var(--yellow);
+      font-weight: 700;
+    }
 
     .tour-rank {
       font-family: Manrope, "DM Sans", sans-serif;
@@ -865,6 +995,11 @@
 
     .level-row:last-child { border-bottom: 0; }
 
+    .level-table > .level-row:first-child {
+      padding-top: 0.65rem;
+      padding-bottom: 0.65rem;
+    }
+
     .level-badge {
       display: inline-flex;
       align-items: center;
@@ -903,6 +1038,156 @@
       color: var(--muted);
       margin-top: 0.1rem;
     }
+
+    .origin-flow {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(0.75rem, 2vw, 1.5rem);
+      flex-wrap: wrap;
+      padding: 0.5rem 0;
+    }
+
+    .origin-card {
+      background: #fff;
+      border-radius: calc(var(--radius) + 6px);
+      border: 1px solid var(--line);
+      padding: clamp(1rem, 2.5vh, 1.75rem) clamp(1.1rem, 2.5vw, 1.75rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      min-width: min(100%, 11rem);
+      max-width: 16rem;
+      box-shadow: 0 12px 40px hsl(220 40% 4% / 0.35);
+    }
+
+    .origin-card.result {
+      max-width: 18rem;
+      background: linear-gradient(160deg, #fff 0%, hsl(217 80% 96%) 100%);
+      border-color: hsl(217 70% 55% / 0.45);
+    }
+
+    .origin-card img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .origin-card img.ts {
+      height: clamp(3.2rem, 8vh, 4.5rem);
+    }
+
+    .origin-card img.ubfa {
+      height: clamp(5.5rem, 14vh, 7.5rem);
+      border-radius: 1.15rem;
+    }
+
+    .origin-card img.bh {
+      height: clamp(3.4rem, 9vh, 5rem);
+    }
+
+    .origin-op {
+      font-family: Manrope, "DM Sans", sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--yellow);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .origin-caption {
+      color: var(--muted);
+      font-size: clamp(0.75rem, 1.1vw, 0.9rem);
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    .origin-card.result .origin-caption {
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .partners-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(0.85rem, 2vw, 1.5rem);
+      margin-top: clamp(0.75rem, 2vh, 1.5rem);
+      flex: 1;
+      min-height: 0;
+    }
+
+    .partner-card {
+      background: #fff;
+      border-radius: 0.85rem;
+      border: 1px solid var(--line);
+      width: clamp(10.5rem, 20vw, 14rem);
+      height: clamp(10.5rem, 20vw, 14rem);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      box-shadow: 0 8px 24px hsl(220 40% 4% / 0.28);
+      flex-shrink: 0;
+    }
+
+    .partner-card img {
+      display: block;
+      width: auto;
+      max-width: 85%;
+      object-fit: contain;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .partner-card img.yonex {
+      height: auto;
+      max-height: 55%;
+      border-radius: 0.4rem;
+    }
+
+    .partner-card img.ubf {
+      height: auto;
+      max-height: 58%;
+      border-radius: 0.55rem;
+    }
+
+    .partner-card img.zalizko {
+      height: auto;
+      max-height: 28%;
+      width: 90%;
+    }
+
+    .partner-name {
+      color: hsl(220 25% 28%);
+      font-size: clamp(0.72rem, 1.05vw, 0.88rem);
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.01em;
+      line-height: 1.25;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 820px) {
+      .partners-grid {
+        gap: 0.75rem;
+      }
+
+      .partner-card {
+        width: clamp(9rem, 32vw, 11.5rem);
+        height: clamp(9rem, 32vw, 11.5rem);
+        padding: 0.85rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -917,9 +1202,9 @@
       </div>
       <div class="fill-stack">
         <p class="pill">Офіційна платформа УБФА · 2026</p>
-        <h1>Рік у цифрах <span class="accent">спільноти</span></h1>
+        <h1>2026 рік у цифрах платформи <span class="accent">BadmHub</span></h1>
         <p class="lead">
-          Гравці, клуби, турніри й матчі — зріз найбільшої платформи
+          Гравці, клуби, турніри, категорії й матчі — зріз найбільшої платформи
           аматорського бадмінтону в Україні.
         </p>
       </div>
@@ -930,8 +1215,35 @@
       </div>
     </section>
 
-    <!-- 2 Entities -->
+    <!-- 2 Beginning -->
     <section class="slide" data-slide="1">
+      <div class="brand">BadmHub</div>
+      <p class="pill">Історія</p>
+      <h1><span class="accent">Початок</span></h1>
+      <div class="body">
+        <p class="lead">Функціонал двох різних додатків тепер в одному.</p>
+        <div class="origin-flow">
+          <div class="origin-card">
+            <img class="ts" src="assets/tournament-software.png" alt="Tournament Software" />
+            <div class="origin-caption">турнірне ПЗ</div>
+          </div>
+          <div class="origin-op" aria-hidden="true">+</div>
+          <div class="origin-card">
+            <img class="ubfa" src="assets/ubfa.jpg" alt="UBFA" />
+            <div class="origin-caption">додаток УБФА</div>
+          </div>
+          <div class="origin-op" aria-hidden="true">→</div>
+          <div class="origin-card result">
+            <img class="bh" src="assets/badmhub.png" alt="BadmHub" />
+            <div class="origin-caption">новий зручніший додаток</div>
+          </div>
+        </div>
+        <p class="tiny">Tournament Software + UBFA → BadmHub</p>
+      </div>
+    </section>
+
+    <!-- 3 Entities (commented out)
+    <section class="slide" data-slide="2">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.2 5.4L20 10l-4.5 3.6L17 20l-5-3.2L7 20l1.5-6.4L4 10l5.8-1.6L12 3z" fill="white"/></svg>
@@ -960,7 +1272,7 @@
           </div>
           <div class="stat">
             <div class="value blue">49</div>
-            <div class="label">турнірів · 45 завершені · без Cancelled</div>
+            <div class="label">турнірів · 47 завершені · без Cancelled</div>
             <div class="spark" aria-hidden="true">
               <span style="height:40%"></span><span style="height:55%"></span><span class="on" style="height:100%"></span>
               <span style="height:70%"></span><span style="height:60%"></span><span style="height:80%"></span>
@@ -979,15 +1291,15 @@
           <div class="chart-panel">
             <div class="chart-title">Турніри · статус · без Cancelled</div>
             <div class="donut-wrap">
-              <div class="donut" style="background: conic-gradient(var(--yellow) 0 91.8%, hsl(220 20% 28%) 91.8% 100%)" role="img" aria-label="45 завершених, 4 інші">
+              <div class="donut" style="background: conic-gradient(var(--yellow) 0 95.9%, hsl(220 20% 28%) 95.9% 100%)" role="img" aria-label="47 завершених, 2 інші">
                 <div class="donut-center">
                   <div class="big">49</div>
                   <div class="sub">турніри</div>
                 </div>
               </div>
               <div class="legend">
-                <div class="legend-row"><span class="legend-swatch" style="background:var(--yellow)"></span><span class="l-name">Завершені</span><span class="l-val">45</span></div>
-                <div class="legend-row"><span class="legend-swatch" style="background:hsl(220 20% 28%)"></span><span class="l-name">Інші</span><span class="l-val">4</span></div>
+                <div class="legend-row"><span class="legend-swatch" style="background:var(--yellow)"></span><span class="l-name">Завершені</span><span class="l-val">47</span></div>
+                <div class="legend-row"><span class="legend-swatch" style="background:hsl(220 20% 28%)"></span><span class="l-name">Інші</span><span class="l-val">2</span></div>
               </div>
             </div>
           </div>
@@ -1014,11 +1326,68 @@
         </div>
       </div>
     </section>
+    -->
 
-    <!-- 3 Matches -->
+    <!-- Players: activity -->
     <section class="slide" data-slide="2">
       <div class="brand">BadmHub</div>
-      <p class="pill">Матчі · 2026 · без Cancelled · без 8 командних tie</p>
+      <p class="pill">Гравці · активність</p>
+      <h1>Хто <span class="accent">грав</span> у 2026</h1>
+      <div class="body">
+        <div class="stats" style="flex:0.35; grid-template-columns: repeat(3, 1fr)">
+          <div class="stat">
+            <div class="value blue">1 822</div>
+            <div class="label">усі гравці</div>
+          </div>
+          <div class="stat">
+            <div class="value yellow">1 244</div>
+            <div class="label">грали у турнірі · 68%</div>
+          </div>
+          <div class="stat">
+            <div class="value blue">578</div>
+            <div class="label">ще без участі · 32%</div>
+          </div>
+        </div>
+        <div class="split-chart" style="flex:0.6; margin-top:0.85rem">
+          <div class="chart-panel">
+            <div class="chart-title">Стать · усі 1 822</div>
+            <div class="donut-wrap">
+              <div class="donut" style="background: conic-gradient(var(--blue) 0 58%, var(--yellow) 58% 100%)" role="img" aria-label="1052 чоловіки, 770 жінки">
+                <div class="donut-center">
+                  <div class="big">58%</div>
+                  <div class="sub">чоловіки</div>
+                </div>
+              </div>
+              <div class="legend">
+                <div class="legend-row"><span class="legend-swatch" style="background:var(--blue)"></span><span class="l-name">Чоловіки</span><span class="l-val">1 052</span></div>
+                <div class="legend-row"><span class="legend-swatch" style="background:var(--yellow)"></span><span class="l-name">Жінки</span><span class="l-val">770</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-panel">
+            <div class="chart-title">Частка активних</div>
+            <div class="donut-wrap">
+              <div class="donut" style="background: conic-gradient(var(--yellow) 0 68.3%, hsl(220 20% 28%) 68.3% 100%)" role="img" aria-label="68% активних">
+                <div class="donut-center">
+                  <div class="big">68%</div>
+                  <div class="sub">грали</div>
+                </div>
+              </div>
+              <div class="legend">
+                <div class="legend-row"><span class="legend-swatch" style="background:var(--yellow)"></span><span class="l-name">У турнірах</span><span class="l-val">1 244</span></div>
+                <div class="legend-row"><span class="legend-swatch" style="background:hsl(220 20% 28%)"></span><span class="l-name">Ще без участі</span><span class="l-val">578</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- <p class="tiny">Стать = усі гравці з ClubId · активність = Accepted P1∪P2 · без Cancelled</p> -->
+      </div>
+    </section>
+
+    <!-- Matches -->
+    <section class="slide" data-slide="4">
+      <div class="brand">BadmHub</div>
+      <p class="pill">Матчі · 2026<!-- · без Cancelled · без 8 командних tie --></p>
       <h1>Скільки <span class="accent">зіграли</span></h1>
       <div class="body">
         <div class="stats" style="flex:0.4; grid-template-columns: repeat(4, 1fr)">
@@ -1032,7 +1401,7 @@
           </div>
           <div class="stat">
             <div class="value blue">1 687</div>
-            <div class="label">до 3 партій · 27.5%</div>
+            <div class="label">до 3 партій · 28%</div>
           </div>
           <div class="stat">
             <div class="value yellow">206</div>
@@ -1041,36 +1410,31 @@
         </div>
         <div class="split-chart" style="flex:0.55; margin-top:0.85rem">
           <div class="chart-panel">
-            <div class="chart-title">Гістограма · довжина матчу</div>
-            <div class="histo">
+            <div class="chart-title">Довжина матчу</div>
+            <div class="histo match-len-histo" style="border-bottom:0; flex:0 0 auto; height:clamp(7.5rem, 22vh, 11rem); max-height:11rem">
               <div class="histo-col">
-                <div class="col-val">4 437</div>
+                <div class="col-val">72.4%</div>
                 <div class="col-bar yellow" style="height:100%"></div>
-                <div class="col-label">2 партії<br>72.4%</div>
+                <div class="col-label">2 партії · 4 437</div>
               </div>
               <div class="histo-col">
-                <div class="col-val">1 687</div>
+                <div class="col-val">28%</div>
                 <div class="col-bar" style="height:38%"></div>
-                <div class="col-label">3 партії<br>27.5%</div>
+                <div class="col-label">3 партії · 1 687</div>
               </div>
               <div class="histo-col">
-                <div class="col-val">57</div>
+                <div class="col-val">0.9%</div>
                 <div class="col-bar soft" style="height:2%"></div>
-                <div class="col-label">Відмінені<br>без рахунку</div>
-              </div>
-              <div class="histo-col">
-                <div class="col-val">2</div>
-                <div class="col-bar soft" style="height:1%"></div>
-                <div class="col-label">1 партія<br>(WO 0–0)</div>
+                <div class="col-label">Відмінені без рахунку · 57</div>
               </div>
             </div>
           </div>
           <div class="chart-panel">
             <div class="chart-title">Серед зіграних з рахунком</div>
             <div class="donut-wrap">
-              <div class="donut" style="background: conic-gradient(var(--blue) 0 72.4%, var(--yellow) 72.4% 99.9%, hsl(0 70% 50%) 99.9% 100%)" role="img" aria-label="2 партії, 3 партії">
+              <div class="donut" style="background: conic-gradient(var(--blue) 0 72%, var(--yellow) 72% 100%)" role="img" aria-label="2 партії, 3 партії">
                 <div class="donut-center">
-                  <div class="big">27.5%</div>
+                  <div class="big">28%</div>
                   <div class="sub">до 3 партій</div>
                 </div>
               </div>
@@ -1087,26 +1451,15 @@
       </div>
     </section>
 
-    <!-- 4 Players by city -->
-    <section class="slide" data-slide="3">
+    <!-- Players by city -->
+    <section class="slide cities-players-slide" data-slide="3">
       <div class="brand">BadmHub</div>
       <p class="pill">Гравці · міста · усі 18</p>
       <div class="body" style="margin-top:0">
         <div class="split">
           <div class="split-copy">
             <h1>Де <span class="accent">грають</span></h1>
-            <p class="lead">Усі міста клубів. Київ — 41.9% бази.</p>
-            <div class="chart-panel" style="flex:0; margin-top:1rem; min-height:auto">
-              <div class="donut-wrap" style="flex:0">
-                <div class="donut" style="width:min(100%,170px); background: conic-gradient(var(--yellow) 0 41.9%, var(--blue) 41.9% 60.2%, hsl(205 80% 55%) 60.2% 69.4%, hsl(152 50% 40%) 69.4% 100%)" role="img" aria-label="Частки міст">
-                  <div class="donut-center">
-                    <div class="big">41.9%</div>
-                    <div class="sub">Київ</div>
-                  </div>
-                </div>
-                <p class="tiny" style="margin:0">Місто = Region клубу · немає міст з 1 гравцем</p>
-              </div>
-            </div>
+            <p class="lead">Усі міста клубів. Київ — 41.9% користувачів платформи.</p>
           </div>
           <div class="bars dense">
             <div class="bar-row"><div class="name">Kyiv</div><div class="track"><div class="fill yellow" style="width:100%"></div></div><div class="num">763<span class="pct">41.9%</span></div></div>
@@ -1195,38 +1548,44 @@
         <div class="split">
           <div class="split-copy">
             <h1>Географія <span class="accent">клубів</span></h1>
-            <p class="lead">43 клуби. Міста з 1 клубом зібрані в «Інші» (8 міст).</p>
+            <p class="lead">44 клуби · усі 18 міст · повна статистика.</p>
             <div class="chart-panel" style="flex:0; margin-top:1.25rem; min-height:auto">
               <div class="donut-wrap">
-                <div class="donut" style="width:min(100%,160px); background: conic-gradient(var(--yellow) 0 23.3%, var(--blue) 23.3% 34.9%, hsl(205 80% 55%) 34.9% 62.9%, hsl(220 20% 32%) 62.9% 81.4%, hsl(48 40% 35%) 81.4% 100%)" role="img" aria-label="Частки клубів">
+                <div class="donut" style="width:min(100%,160px); background: conic-gradient(var(--yellow) 0 25%, var(--blue) 25% 36.4%, hsl(205 80% 55%) 36.4% 63.7%, hsl(220 20% 32%) 63.7% 81.9%, hsl(48 40% 35%) 81.9% 100%)" role="img" aria-label="Частки клубів">
                   <div class="donut-center">
-                    <div class="big">43</div>
+                    <div class="big">44</div>
                     <div class="sub">клуби</div>
                   </div>
                 </div>
                 <div class="legend">
-                  <div class="legend-row"><span class="legend-swatch" style="background:var(--yellow)"></span><span class="l-name">Kyiv</span><span class="l-val">10</span></div>
+                  <div class="legend-row"><span class="legend-swatch" style="background:var(--yellow)"></span><span class="l-name">Kyiv</span><span class="l-val">11</span></div>
                   <div class="legend-row"><span class="legend-swatch" style="background:var(--blue)"></span><span class="l-name">Dnipro</span><span class="l-val">5</span></div>
-                  <div class="legend-row"><span class="legend-swatch" style="background:hsl(220 20% 32%)"></span><span class="l-name">Інші (×1)</span><span class="l-val">8</span></div>
+                  <div class="legend-row"><span class="legend-swatch" style="background:hsl(220 20% 32%)"></span><span class="l-name">×1 місто</span><span class="l-val">8</span></div>
                 </div>
               </div>
             </div>
           </div>
           <div class="bars dense">
-            <div class="bar-row"><div class="name">Kyiv</div><div class="track"><div class="fill yellow" style="width:100%"></div></div><div class="num">10<span class="pct">23.3%</span></div></div>
-            <div class="bar-row"><div class="name">Dnipro</div><div class="track"><div class="fill" style="width:50%"></div></div><div class="num">5<span class="pct">11.6%</span></div></div>
-            <div class="bar-row"><div class="name">Vinnytsia</div><div class="track"><div class="fill" style="width:30%"></div></div><div class="num">3<span class="pct">7.0%</span></div></div>
-            <div class="bar-row"><div class="name">Kropyvnytskyi</div><div class="track"><div class="fill" style="width:30%"></div></div><div class="num">3<span class="pct">7.0%</span></div></div>
-            <div class="bar-row"><div class="name">Lviv</div><div class="track"><div class="fill" style="width:30%"></div></div><div class="num">3<span class="pct">7.0%</span></div></div>
-            <div class="bar-row"><div class="name">IvanoFrankivsk</div><div class="track"><div class="fill" style="width:30%"></div></div><div class="num">3<span class="pct">7.0%</span></div></div>
-            <div class="bar-row"><div class="name">Khmelnytskyi</div><div class="track"><div class="fill" style="width:20%"></div></div><div class="num">2<span class="pct">4.7%</span></div></div>
-            <div class="bar-row"><div class="name">Zaporizhzhia</div><div class="track"><div class="fill" style="width:20%"></div></div><div class="num">2<span class="pct">4.7%</span></div></div>
-            <div class="bar-row"><div class="name">Odesa</div><div class="track"><div class="fill" style="width:20%"></div></div><div class="num">2<span class="pct">4.7%</span></div></div>
-            <div class="bar-row"><div class="name">Kharkiv</div><div class="track"><div class="fill" style="width:20%"></div></div><div class="num">2<span class="pct">4.7%</span></div></div>
-            <div class="bar-row"><div class="name">Інші (8 міст ×1)</div><div class="track"><div class="fill" style="width:80%"></div></div><div class="num">8<span class="pct">18.6%</span></div></div>
+            <div class="bar-row"><div class="name">Kyiv</div><div class="track"><div class="fill yellow" style="width:100%"></div></div><div class="num">11<span class="pct">25.0%</span></div></div>
+            <div class="bar-row"><div class="name">Dnipro</div><div class="track"><div class="fill" style="width:45%"></div></div><div class="num">5<span class="pct">11.4%</span></div></div>
+            <div class="bar-row"><div class="name">Vinnytsia</div><div class="track"><div class="fill" style="width:27%"></div></div><div class="num">3<span class="pct">6.8%</span></div></div>
+            <div class="bar-row"><div class="name">Kropyvnytskyi</div><div class="track"><div class="fill" style="width:27%"></div></div><div class="num">3<span class="pct">6.8%</span></div></div>
+            <div class="bar-row"><div class="name">Lviv</div><div class="track"><div class="fill" style="width:27%"></div></div><div class="num">3<span class="pct">6.8%</span></div></div>
+            <div class="bar-row"><div class="name">IvanoFrankivsk</div><div class="track"><div class="fill" style="width:27%"></div></div><div class="num">3<span class="pct">6.8%</span></div></div>
+            <div class="bar-row"><div class="name">Khmelnytskyi</div><div class="track"><div class="fill" style="width:18%"></div></div><div class="num">2<span class="pct">4.5%</span></div></div>
+            <div class="bar-row"><div class="name">Zaporizhzhia</div><div class="track"><div class="fill" style="width:18%"></div></div><div class="num">2<span class="pct">4.5%</span></div></div>
+            <div class="bar-row"><div class="name">Odesa</div><div class="track"><div class="fill" style="width:18%"></div></div><div class="num">2<span class="pct">4.5%</span></div></div>
+            <div class="bar-row"><div class="name">Kharkiv</div><div class="track"><div class="fill" style="width:18%"></div></div><div class="num">2<span class="pct">4.5%</span></div></div>
+            <div class="bar-row"><div class="name">Cherkasy</div><div class="track"><div class="fill" style="width:9%"></div></div><div class="num">1<span class="pct">2.3%</span></div></div>
+            <div class="bar-row"><div class="name">Chernihiv</div><div class="track"><div class="fill" style="width:9%"></div></div><div class="num">1<span class="pct">2.3%</span></div></div>
+            <div class="bar-row"><div class="name">Chernivtsi</div><div class="track"><div class="fill" style="width:9%"></div></div><div class="num">1<span class="pct">2.3%</span></div></div>
+            <div class="bar-row"><div class="name">Mykolaiv</div><div class="track"><div class="fill" style="width:9%"></div></div><div class="num">1<span class="pct">2.3%</span></div></div>
+            <div class="bar-row"><div class="name">Rivne</div><div class="track"><div class="fill" style="width:9%"></div></div><div class="num">1<span class="pct">2.3%</span></div></div>
+            <div class="bar-row"><div class="name">Sumy</div><div class="track"><div class="fill" style="width:9%"></div></div><div class="num">1<span class="pct">2.3%</span></div></div>
+            <div class="bar-row"><div class="name">Ternopil</div><div class="track"><div class="fill" style="width:9%"></div></div><div class="num">1<span class="pct">2.3%</span></div></div>
+            <div class="bar-row"><div class="name">Zhytomyr</div><div class="track"><div class="fill" style="width:9%"></div></div><div class="num">1<span class="pct">2.3%</span></div></div>
           </div>
         </div>
-        <p class="tiny">Інші: Chernihiv, Chernivtsi, Rivne, Zhytomyr, Ternopil, Sumy, Mykolaiv, Cherkasy</p>
       </div>
     </section>
 
@@ -1278,7 +1637,7 @@
                 <div class="label">організаторів з 43</div>
               </div>
               <div class="stat" style="min-height:auto">
-                <div class="value yellow" style="font-size:clamp(2rem,4vw,3rem)">45</div>
+                <div class="value yellow" style="font-size:clamp(2rem,4vw,3rem)">47</div>
                 <div class="label">завершені з 49</div>
               </div>
             </div>
@@ -1309,7 +1668,7 @@
         <div class="split">
           <div class="split-copy">
             <h1>Хто з якого <span class="accent">міста</span></h1>
-            <p class="lead">1 244 унікальних гравців (P1+P2) з Accepted · без Cancelled. Усі 18 міст.</p>
+            <p class="lead">1 244 унікальних гравців, які приймали участь у турнірах. З 18 міст.</p>
             <p class="quote">Київ 38.0% · Дніпро 19.7% · Львів 10.1%</p>
           </div>
           <div class="bars dense">
@@ -1345,7 +1704,7 @@
       <div class="body">
         <div class="dual-tables">
           <div class="table-block">
-            <div class="table-caption"><strong>1.</strong> За заявками · Accepted · P1+P2</div>
+            <div class="table-caption"><strong>1.</strong> За поданими заявками</div>
             <div class="tour-list">
               <div class="tour-row"><div class="tour-rank">1</div><div class="tour-main"><div class="tour-name">24 Shalenyi Volan</div><div class="tour-meta">Shalenyi · Dnipro</div></div><div class="tour-org">Ірина Панченко</div><div class="tour-right"><div class="tour-count">154</div><div class="tour-bar"><span class="yellow" style="width:100%"></span></div></div></div>
               <div class="tour-row"><div class="tour-rank">2</div><div class="tour-main"><div class="tour-name">LVIV OPEN 2026</div><div class="tour-meta">Obolon · Kyiv</div></div><div class="tour-org">САРІЯ Елізбар</div><div class="tour-right"><div class="tour-count">153</div><div class="tour-bar"><span style="width:99%"></span></div></div></div>
@@ -1360,7 +1719,7 @@
             </div>
           </div>
           <div class="table-block">
-            <div class="table-caption"><strong>2.</strong> Зіграли матч · без Walkover · P1+P2</div>
+            <div class="table-caption"><strong>2.</strong> За гравцями, які дійсно прийняли участь (зіграли хоча б 1 матч, без Walkover)</div>
             <div class="tour-list">
               <div class="tour-row"><div class="tour-rank">1</div><div class="tour-main"><div class="tour-name">LVIV OPEN 2026</div><div class="tour-meta">Obolon · Kyiv</div></div><div class="tour-org">САРІЯ Елізбар</div><div class="tour-right"><div class="tour-count">148</div><div class="tour-bar"><span class="yellow" style="width:100%"></span></div></div></div>
               <div class="tour-row"><div class="tour-rank">2</div><div class="tour-main"><div class="tour-name">Волан Лева 2026</div><div class="tour-meta">Lviv Fed · Lviv</div></div><div class="tour-org">Владислав Васільєв</div><div class="tour-right"><div class="tour-count">147</div><div class="tour-bar"><span style="width:99%"></span></div></div></div>
@@ -1375,17 +1734,17 @@
             </div>
           </div>
         </div>
-        <p class="tiny">1 — унікальні P1+P2 з Accepted · 2 — унікальні P1+P2 у Finished-матчі з ResultStatus Win (не Walkover) · без Cancelled</p>
+        <p class="tiny">1 — за поданими заявками · 2 — зіграли хоча б 1 матч без Walkover · без Cancelled</p>
       </div>
     </section>
 
     <!-- 10 Top players by tournaments entered -->
     <section class="slide player-rank-slide" data-slide="9">
       <div class="brand">BadmHub</div>
-      <p class="pill">Топ-10 гравців · заявки</p>
-      <h1 style="font-size:clamp(1.8rem,4vw,2.8rem); max-width:22ch">Найбільше <span class="accent">турнірів</span></h1>
+      <p class="pill">Топ-10 гравців · турніри</p>
+      <h1 style="font-size:clamp(1.8rem,4vw,2.8rem); max-width:22ch">Найактивніші <span class="accent">гравці</span></h1>
       <div class="body">
-        <p class="lead">Унікальні турніри з Accepted · хоча б 1 категорія · 2026.</p>
+        <p class="lead">Унікальні турніри де зіграно хоча б 1 категорію · 2026.</p>
         <div class="tour-list">
           <div class="tour-row player"><div class="tour-rank">1</div><div class="tour-main"><div class="tour-name">Ксенія Коломієць</div></div><div class="tour-right"><div class="tour-count">19</div><div class="tour-bar"><span class="yellow" style="width:100%"></span></div></div></div>
           <div class="tour-row player"><div class="tour-rank">2</div><div class="tour-main"><div class="tour-name">ОЛІЙНИК Сергій</div></div><div class="tour-right"><div class="tour-count">17</div><div class="tour-bar"><span style="width:89%"></span></div></div></div>
@@ -1448,8 +1807,164 @@
       </div>
     </section>
 
-    <!-- 13 Category levels popularity -->
+    <!-- Category disciplines popularity -->
     <section class="slide level-slide" data-slide="12">
+      <div class="brand">BadmHub</div>
+      <p class="pill">Категорії · розряди</p>
+      <h1 style="font-size:clamp(1.8rem,4vw,2.8rem); max-width:24ch">Який <span class="accent">розряд</span> найпопулярніший</h1>
+      <div class="body">
+        <p class="lead">Accepted-заявки · одиночка · пара · мікст · жіночі · 2026.</p>
+        <div class="split-chart">
+          <div class="chart-panel">
+            <div class="chart-title">Гістограма · частка заявок</div>
+            <div class="histo">
+              <div class="histo-col">
+                <div class="col-val">14%</div>
+                <div class="col-bar soft" style="height:37%"></div>
+                <div class="col-label">MS<br>одиночка</div>
+              </div>
+              <div class="histo-col">
+                <div class="col-val">21%</div>
+                <div class="col-bar" style="height:57%"></div>
+                <div class="col-label">MD<br>пара</div>
+              </div>
+              <div class="histo-col">
+                <div class="col-val">37%</div>
+                <div class="col-bar yellow" style="height:100%"></div>
+                <div class="col-label">XD<br>мікст</div>
+              </div>
+              <div class="histo-col">
+                <div class="col-val">7%</div>
+                <div class="col-bar soft" style="height:19%"></div>
+                <div class="col-label">WS<br>жін. од.</div>
+              </div>
+              <div class="histo-col">
+                <div class="col-val">15%</div>
+                <div class="col-bar soft" style="height:41%"></div>
+                <div class="col-label">WD<br>жін. пара</div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-panel">
+            <div class="chart-title">Рейтинг · частка від усіх заявок</div>
+            <div class="level-table">
+              <div class="level-row">
+                <div class="tour-rank">1</div>
+                <span class="level-badge hot">XD</span>
+                <div class="track"><div class="fill yellow" style="width:100%"></div></div>
+                <div class="level-apps">1 301<small>мікст · 37%</small></div>
+              </div>
+              <div class="level-row">
+                <div class="tour-rank">2</div>
+                <span class="level-badge">MD</span>
+                <div class="track"><div class="fill" style="width:57%"></div></div>
+                <div class="level-apps">736<small>чол. пара · 21%</small></div>
+              </div>
+              <div class="level-row">
+                <div class="tour-rank">3</div>
+                <span class="level-badge">WD</span>
+                <div class="track"><div class="fill" style="width:41%"></div></div>
+                <div class="level-apps">529<small>жін. пара · 15%</small></div>
+              </div>
+              <div class="level-row">
+                <div class="tour-rank">4</div>
+                <span class="level-badge">MS</span>
+                <div class="track"><div class="fill" style="width:37%"></div></div>
+                <div class="level-apps">480<small>чол. од. · 14%</small></div>
+              </div>
+              <div class="level-row">
+                <div class="tour-rank">5</div>
+                <span class="level-badge">WS</span>
+                <div class="track"><div class="fill" style="width:19%"></div></div>
+                <div class="level-apps">252<small>жін. од. · 7%</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="tiny">TournamentCategories.Category · Accepted · без Cancelled · Open AllS/AllD окремо (197 заявок)</p>
+      </div>
+    </section>
+
+    <!-- Top category + level combos -->
+    <section class="slide level-slide" data-slide="13">
+      <div class="brand">BadmHub</div>
+      <p class="pill">Категорії · топ комбінацій</p>
+      <h1 style="font-size:clamp(1.8rem,4vw,2.8rem); max-width:26ch">Розряд + <span class="accent">рівень</span></h1>
+      <div class="body">
+        <p class="lead">Топ-5 за Accepted-заявками · категорія × рівень · 2026.</p>
+        <div class="split-chart">
+          <div class="chart-panel">
+            <div class="chart-title">Гістограма · частка заявок</div>
+            <div class="histo">
+              <div class="histo-col">
+                <div class="col-val">12%</div>
+                <div class="col-bar yellow" style="height:100%"></div>
+                <div class="col-label">Мікст<br>C</div>
+              </div>
+              <div class="histo-col">
+                <div class="col-val">10%</div>
+                <div class="col-bar" style="height:85%"></div>
+                <div class="col-label">Мікст<br>B</div>
+              </div>
+              <div class="histo-col">
+                <div class="col-val">6%</div>
+                <div class="col-bar soft" style="height:53%"></div>
+                <div class="col-label">Чол. пара<br>C</div>
+              </div>
+              <div class="histo-col">
+                <div class="col-val">6%</div>
+                <div class="col-bar soft" style="height:51%"></div>
+                <div class="col-label">Чол. пара<br>B</div>
+              </div>
+              <div class="histo-col">
+                <div class="col-val">6%</div>
+                <div class="col-bar soft" style="height:50%"></div>
+                <div class="col-label">Жін. пара<br>C</div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-panel">
+            <div class="chart-title">Рейтинг · топ-5</div>
+            <div class="level-table">
+              <div class="level-row">
+                <div class="tour-rank">1</div>
+                <span class="level-badge hot">XD C</span>
+                <div class="track"><div class="fill yellow" style="width:100%"></div></div>
+                <div class="level-apps">423<small>мікст · C</small></div>
+              </div>
+              <div class="level-row">
+                <div class="tour-rank">2</div>
+                <span class="level-badge">XD B</span>
+                <div class="track"><div class="fill" style="width:85%"></div></div>
+                <div class="level-apps">358<small>мікст · B</small></div>
+              </div>
+              <div class="level-row">
+                <div class="tour-rank">3</div>
+                <span class="level-badge">MD C</span>
+                <div class="track"><div class="fill" style="width:53%"></div></div>
+                <div class="level-apps">226<small>чол. пара · C</small></div>
+              </div>
+              <div class="level-row">
+                <div class="tour-rank">4</div>
+                <span class="level-badge">MD B</span>
+                <div class="track"><div class="fill" style="width:51%"></div></div>
+                <div class="level-apps">217<small>чол. пара · B</small></div>
+              </div>
+              <div class="level-row">
+                <div class="tour-rank">5</div>
+                <span class="level-badge">WD C</span>
+                <div class="track"><div class="fill" style="width:50%"></div></div>
+                <div class="level-apps">210<small>жін. пара · C</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="tiny">Category × PlayerLevel · Accepted · без Cancelled · без Open · 2026</p>
+      </div>
+    </section>
+
+    <!-- Category levels popularity -->
+    <section class="slide level-slide" data-slide="14">
       <div class="brand">BadmHub</div>
       <p class="pill">Категорії · популярність рівнів</p>
       <h1 style="font-size:clamp(1.8rem,4vw,2.8rem); max-width:24ch">Master+ · A · B · C · <span class="accent">D</span></h1>
@@ -1457,30 +1972,30 @@
         <p class="lead">Accepted-заявки на всіх турнірах · за рівнем категорії · 2026.</p>
         <div class="split-chart">
           <div class="chart-panel">
-            <div class="chart-title">Гістограма · заявки</div>
+            <div class="chart-title">Гістограма · частка заявок</div>
             <div class="histo">
               <div class="histo-col">
-                <div class="col-val">258</div>
+                <div class="col-val">8%</div>
                 <div class="col-bar soft" style="height:21%"></div>
                 <div class="col-label">Master+</div>
               </div>
               <div class="histo-col">
-                <div class="col-val">387</div>
+                <div class="col-val">12%</div>
                 <div class="col-bar soft" style="height:31%"></div>
                 <div class="col-label">A</div>
               </div>
               <div class="histo-col">
-                <div class="col-val">936</div>
+                <div class="col-val">29%</div>
                 <div class="col-bar" style="height:76%"></div>
                 <div class="col-label">B</div>
               </div>
               <div class="histo-col">
-                <div class="col-val">1 238</div>
+                <div class="col-val">38%</div>
                 <div class="col-bar yellow" style="height:100%"></div>
                 <div class="col-label">C</div>
               </div>
               <div class="histo-col">
-                <div class="col-val">455</div>
+                <div class="col-val">14%</div>
                 <div class="col-bar soft" style="height:37%"></div>
                 <div class="col-label">D</div>
               </div>
@@ -1526,60 +2041,27 @@
       </div>
     </section>
 
-    <!-- 14 Close -->
-    <section class="slide" data-slide="13">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.2 5.4L20 10l-4.5 3.6L17 20l-5-3.2L7 20l1.5-6.4L4 10l5.8-1.6L12 3z" fill="white"/></svg>
-        </span>
-        BadmHub
-      </div>
-      <p class="pill">Підсумок</p>
-      <h1>BadmHub у <span class="accent">2026</span></h1>
+    <!-- Partners -->
+    <section class="slide" data-slide="15">
+      <div class="brand">BadmHub</div>
+      <p class="pill">Подяки</p>
+      <h1>Партнери</h1>
       <div class="body">
-        <div class="stats" style="grid-template-columns: repeat(3, 1fr); flex:0.45">
-          <div class="stat">
-            <div class="value blue">1 822</div>
-            <div class="label">гравців · 18 міст клубів</div>
+        <p class="lead">Дякуємо організаторам турнірів та партнерам, які підтримують розвиток бадмінтону в Україні.</p>
+        <div class="partners-grid">
+          <div class="partner-card">
+            <img class="yonex" src="assets/partner-yonex.svg" alt="YONEX" />
+            <div class="partner-name">YONEX</div>
           </div>
-          <div class="stat">
-            <div class="value yellow">49</div>
-            <div class="label">турнірів · 6 203 матчів · 206 Walkover</div>
+          <div class="partner-card">
+            <img class="ubf" src="assets/partner-ubf.png" alt="Федерація бадмінтону України" />
+            <div class="partner-name">Федерація бадмінтону України</div>
           </div>
-          <div class="stat">
-            <div class="value blue">68%</div>
-            <div class="label">активних (1 244 / 1 822)</div>
-          </div>
-        </div>
-        <div class="split-chart" style="flex:0.5; margin-top:0.85rem">
-          <div class="chart-panel">
-            <div class="chart-title">Активність · P1+P2</div>
-            <div class="donut-wrap">
-              <div class="donut" style="background: conic-gradient(var(--yellow) 0 68.3%, hsl(220 20% 28%) 68.3% 100%)" role="img" aria-label="68% активних">
-                <div class="donut-center">
-                  <div class="big">68%</div>
-                  <div class="sub">грали</div>
-                </div>
-              </div>
-              <div class="legend">
-                <div class="legend-row"><span class="legend-swatch" style="background:var(--yellow)"></span><span class="l-name">У турнірах</span><span class="l-val">1 244</span></div>
-                <div class="legend-row"><span class="legend-swatch" style="background:hsl(220 20% 28%)"></span><span class="l-name">Ще без участі</span><span class="l-val">578</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="chart-panel">
-            <div class="chart-title">Турніри · топ міст · без Cancelled</div>
-            <div class="histo">
-              <div class="histo-col"><div class="col-val">20</div><div class="col-bar yellow" style="height:100%"></div><div class="col-label">Kyiv</div></div>
-              <div class="histo-col"><div class="col-val">12</div><div class="col-bar" style="height:60%"></div><div class="col-label">Dnipro</div></div>
-              <div class="histo-col"><div class="col-val">5</div><div class="col-bar soft" style="height:25%"></div><div class="col-label">Хмельн.</div></div>
-              <div class="histo-col"><div class="col-val">5</div><div class="col-bar soft" style="height:25%"></div><div class="col-label">Odesa</div></div>
-              <div class="histo-col"><div class="col-val">7</div><div class="col-bar soft" style="height:35%"></div><div class="col-label">Інші</div></div>
-            </div>
+          <div class="partner-card">
+            <img class="zalizko" src="assets/partner-zalizko.svg" alt="ZALIZKO" />
+            <div class="partner-name">ZALIZKO</div>
           </div>
         </div>
-        <p class="quote">Дім бадмінтону в Україні — від першої ракетки до рейтингу.</p>
-        <p class="tiny">badmhub.com · грудень 2026</p>
       </div>
     </section>
   </div>
