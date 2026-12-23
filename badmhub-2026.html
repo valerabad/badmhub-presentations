@@ -2541,12 +2541,13 @@
   <div class="footer-nav">
     <div class="site">badmhub.com</div>
     <div class="dots" id="dots"></div>
-    <div class="hint">← → або пробіл</div>
+    <div class="hint">← → · свайп · пробіл</div>
   </div>
 
   <script>
     const slides = [...document.querySelectorAll(".slide")];
     const dots = document.getElementById("dots");
+    const deck = document.getElementById("deck");
     let i = 0;
 
     slides.forEach((_, idx) => {
@@ -2575,6 +2576,32 @@
       if (e.key === "Home") go(0);
       if (e.key === "End") go(slides.length - 1);
     });
+
+    let touchX = 0;
+    let touchY = 0;
+    let touchActive = false;
+
+    deck.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      touchActive = true;
+      touchX = e.touches[0].clientX;
+      touchY = e.touches[0].clientY;
+    }, { passive: true });
+
+    deck.addEventListener("touchend", (e) => {
+      if (!touchActive || !e.changedTouches.length) return;
+      touchActive = false;
+      const dx = e.changedTouches[0].clientX - touchX;
+      const dy = e.changedTouches[0].clientY - touchY;
+      const absX = Math.abs(dx);
+      const absY = Math.abs(dy);
+      // Horizontal swipe only — don't steal vertical scroll
+      if (absX < 56 || absX < absY * 1.35) return;
+      if (dx < 0) go(i + 1);
+      else go(i - 1);
+    }, { passive: true });
+
+    deck.addEventListener("touchcancel", () => { touchActive = false; }, { passive: true });
   </script>
 </body>
 </html>
